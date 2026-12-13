@@ -19,8 +19,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
+      # El runner ya trae el Android SDK. Solo aceptamos licencias por seguridad.
+      - name: Aceptar licencias del SDK
+        continue-on-error: true
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -35,3 +37,4 @@ jobs:
         with:
           name: TestAvatar-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          
